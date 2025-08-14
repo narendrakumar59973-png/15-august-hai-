@@ -176,7 +176,7 @@
             const name = nameInputElement.value.trim();
             displayNameElement.innerText = name ? `की तरफ से, ${name}` : "";
             const message = name ? `${name} आपको स्वतंत्रता दिवस की यह शानदार शुभकामना भेज रहे हैं!` : "स्वतंत्रता दिवस की यह शानदार शुभकामना देखें!";
-            const websiteUrl = "https://15-august-plum.vercel.app/)"; // <<< यह बहुत ज़रूरी है
+            const websiteUrl = "."; // <<< यह बहुत ज़रूरी है
             const fullMessage = encodeURIComponent(`${message}\n\nयहाँ देखें 👉 ${websiteUrl}`);
             whatsappBtn.href = `https://api.whatsapp.com/send?text=${fullMessage}`;
         }
