@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Independence Day</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@700&family=Poppins:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <style>
+        :root {
+            --saffron: #FF9933; --white: #FFFFFF; --green: #138808; --dark-bg: #0c0c1e;
+        }
+        html, body {
+            margin: 0; padding: 0; height: 100%; overflow: hidden;
+            font-family: 'Poppins', sans-serif; background-color: var(--dark-bg); color: var(--white);
+        }
+        .bg-lines {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: 1;
+        }
+        .line {
+            position: absolute; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--saffron), var(--white), var(--green), transparent);
+            opacity: 0.3; animation: moveLine 15s linear infinite;
+        }
+        .line:nth-child(1) { top: 10%; animation-duration: 20s; }
+        .line:nth-child(2) { top: 30%; animation-duration: 25s; }
+        .line:nth-child(3) { top: 50%; animation-duration: 18s; }
+        .line:nth-child(4) { top: 70%; animation-duration: 22s; }
+        .line:nth-child(5) { top: 90%; animation-duration: 16s; }
+        @keyframes moveLine { from { width: 0; left: 50%; } to { width: 100%; left: 0; } }
+
+        .container { display: flex; flex-direction: column; height: 100vh; text-align: center; position: relative; z-index: 2; }
+        
+        .ad-container { width: 100%; min-height: 50px; display: flex; justify-content: center; align-items: center; background-color: rgba(0,0,0,0.3); flex-shrink: 0; }
+        .header { padding: 5px 0; font-size: 14px; font-weight: 500; flex-shrink: 0; }
+
+        .main-content {
+            flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 5px 15px; overflow: hidden;
+        }
+        
+        .top-gif {
+            width: 125px; height: 125px; /* --- 1:1 Aspect Ratio --- */
+            object-fit: cover; /* --- Prevents image stretching --- */
+            border-radius: 50%;
+            border: 4px solid var(--white); box-shadow: 0 0 20px var(--white), 0 0 35px var(--saffron);
+            margin-bottom: 10px; /* --- Moved slightly up --- */
+            animation: spin-glow 10s linear infinite;
+        }
+        @keyframes spin-glow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        .main-heading { font-family: 'Teko', sans-serif; font-size: 3.8em; line-height: 1; margin: 0 0 10px 0; letter-spacing: 2px; }
+        .main-heading span { background: linear-gradient(90deg, var(--saffron), var(--white), var(--green)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+        #nameInput {
+            padding: 10px 20px; border-radius: 30px; border: 1px solid var(--saffron);
+            background: rgba(0, 0, 0, 0.4); color: var(--white);
+            text-align: center; width: 80%; max-width: 280px; font-size: 1em; margin-bottom: 10px;
+        }
+        #displayName { margin-bottom: 15px; font-size: 1.6em; font-weight: 500; min-height: 28px; }
+
+        .buttons-container { display: flex; justify-content: center; align-items: center; gap: 15px; width: 100%; }
+        
+        .action-button {
+            padding: 12px 20px; font-size: 1em; font-weight: 700; text-decoration: none;
+            border: none; border-radius: 30px; color: var(--dark-bg);
+            background: linear-gradient(45deg, var(--saffron), var(--white));
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3); transition: transform 0.2s ease;
+        }
+        .action-button:active { transform: scale(0.95); }
+        .gift-button { flex-grow: 1; max-width: 200px; }
+        .whatsapp-btn { flex-shrink: 0; width: 50px; height: 50px; padding: 0; font-size: 1.6em; line-height: 50px; background: #25D366; color: var(--white); }
+        
+        /* --- Share Counter Styling --- */
+        .share-counter {
+            margin-top: 15px; /* --- Positioned below buttons --- */
+            font-size: 1em;
+            font-weight: 500;
+            background-color: rgba(0,0,0,0.3);
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+
+        #sound-btn {
+            position: fixed; top: 10px; left: 10px; z-index: 100;
+            background: rgba(0,0,0,0.5); border: 2px solid var(--saffron);
+            border-radius: 30px; padding: 8px 15px;
+            cursor: pointer; font-size: 1em; color: var(--white); font-weight: 700;
+            animation: pulse-glow-btn 2s infinite;
+        }
+        @keyframes pulse-glow-btn { 0%, 100% { transform: scale(1); box-shadow: 0 0 10px var(--saffron); } 50% { transform: scale(1.05); box-shadow: 0 0 20px var(--saffron); } }
+    </style>
+</head>
+<body>
+    <div class="bg-lines">
+        <div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div>
+    </div>
+    
+    <audio id="bg-music" loop><source src="dj.mp3" type="audio/mpeg"></audio>
+    <button id="sound-btn">
+        <i class="fas fa-music"></i> <span id="sound-text">Tap to Listen</span>
+    </button>
+
+    <div class="container">
+        <div class="header">Gulshan remixer</div>
+        
+        <div class="ad-container">
+            <script type="text/javascript">
+                atOptions = { 'key' : '1972590361613ad8673f5c9369c50afc', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
+            </script>
+            <script type="text/javascript" src="//www.highperformanceformat.com/1972590361613ad8673f5c9369c50afc/invoke.js"></script>
+        </div>
+
+        <div class="main-content">
+            <img src="image.gif" alt="Happy Independence Day" class="top-gif">
+            <h1 class="main-heading"><span>INDEPENDENCE DAY</span></h1>
+            <input type="text" id="nameInput" placeholder="यहाँ अपना नाम लिखें" onkeyup="updateGreeting()">
+            <p id="displayName"></p>
+            <div class="buttons-container">
+                <a href="https://amzn.to/4oB6d55" class="action-button gift-button" target="_blank">Free Gift 🎁 Claim</a>
+                <a href="#" id="whatsapp-share" class="action-button whatsapp-btn"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <!-- === Share Counter === -->
+            <div class="share-counter">
+                <i class="fas fa-share-alt" style="color:#25D366;"></i> Shares: <span id="shareCount">41,753</span>
+            </div>
+        </div>
+        
+        <div class="ad-container">
+            <script type="text/javascript">
+                atOptions = { 'key' : '1972590361613ad8673f5c9369c50afc', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
+            </script>
+            <script type="text/javascript" src="//www.highperformanceformat.com/1972590361613ad8673f5c9369c50afc/invoke.js"></script>
+        </div>
+    </div>
+
+    <script>
+        const bgMusic = document.getElementById('bg-music');
+        const soundBtn = document.getElementById('sound-btn');
+        const soundText = document.getElementById('sound-text');
+        const soundIcon = soundBtn.querySelector('i');
+        let isAudioPlaying = false;
+
+        async function initAudio() { try { bgMusic.muted = true; await bgMusic.play(); } catch (error) {} }
+        initAudio();
+
+        soundBtn.addEventListener('click', () => {
+            if (!isAudioPlaying) {
+                bgMusic.muted = false; bgMusic.play(); isAudioPlaying = true;
+                soundText.textContent = ' Mute'; soundIcon.className = 'fas fa-volume-high'; soundBtn.style.animation = 'none';
+            } else {
+                bgMusic.muted = !bgMusic.muted;
+                soundText.textContent = bgMusic.muted ? ' Unmute' : ' Mute';
+                soundIcon.className = bgMusic.muted ? 'fas fa-volume-xmark' : 'fas fa-volume-high';
+            }
+        });
+        
+        // --- Share Counter Logic ---
+        const shareCountElement = document.getElementById('shareCount');
+        let currentCount = parseInt(localStorage.getItem('shareCounter')) || 41753;
+        shareCountElement.innerText = currentCount.toLocaleString();
+
+        setInterval(() => {
+            currentCount += Math.floor(Math.random() * 3) + 1;
+            localStorage.setItem('shareCounter', currentCount);
+            shareCountElement.innerText = currentCount.toLocaleString();
+        }, 3500);
+
+        const nameInputElement = document.getElementById('nameInput');
+        const displayNameElement = document.getElementById('displayName');
+        const whatsappBtn = document.getElementById('whatsapp-share');
+
+        function updateGreeting() {
+            const name = nameInputElement.value.trim();
+            displayNameElement.innerText = name ? `की तरफ से, ${name}` : "";
+            const message = name ? `${name} आपको स्वतंत्रता दिवस की यह शानदार शुभकामना भेज रहे हैं!` : "स्वतंत्रता दिवस की यह शानदार शुभकामना देखें!";
+            const websiteUrl = "https://15-august-plum.vercel.app/)"; // <<< यह बहुत ज़रूरी है
+            const fullMessage = encodeURIComponent(`${message}\n\nयहाँ देखें 👉 ${websiteUrl}`);
+            whatsappBtn.href = `https://api.whatsapp.com/send?text=${fullMessage}`;
+        }
+        
+        whatsappBtn.addEventListener('click', () => {
+            currentCount++;
+            localStorage.setItem('shareCounter', currentCount);
+            shareCountElement.innerText = currentCount.toLocaleString();
+        });
+
+        updateGreeting();
+    </script>
+</body>
+</html>
